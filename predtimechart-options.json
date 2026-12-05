@@ -542,7 +542,8 @@
             "2026-10-17",
             "2026-10-24",
             "2026-10-31",
-            "2026-11-07"
+            "2026-11-07",
+            "2026-12-05"
         ],
         "wk inc flu prop ed visits": [
             "2025-11-22",
@@ -577,11 +578,12 @@
             "2026-10-17",
             "2026-10-24",
             "2026-10-31",
-            "2026-11-07"
+            "2026-11-07",
+            "2026-12-05"
         ]
     },
-    "initial_as_of": "2026-11-07",
-    "current_date": "2026-11-07",
+    "initial_as_of": "2026-12-05",
+    "current_date": "2026-12-05",
     "models": [
         "FluSight-baseline",
         "UMass-AR2",
@@ -650,6 +652,7 @@
         "UMass-gbqr_3src_ar6p",
         "UMass-gbqr_3src_spatial",
         "UMass-gbqr_3src_spatial_ar6xm1",
+        "UMass-gbqr_3src_spatial_ar6xm1_nssp",
         "UMass-gbqr_3src_spatial_wisar",
         "UMass-gbqr_3src_spatial_wisar_nssp",
         "UMass-gbqr_3src_wisar",
@@ -781,6 +784,7 @@
         "UMass-AR2_nc_none": "https://github.com/reichlab/forecast-sandbox-2025-2026/blob/main/model-metadata/UMass-AR2_nc_none.yml",
         "UMass-gbqr_2src_nihflu_otid50": "https://github.com/reichlab/forecast-sandbox-2025-2026/blob/main/model-metadata/UMass-gbqr_2src_nihflu_otid50.yml",
         "UMass-gbqr_4src_spatial_ar6p": "https://github.com/reichlab/forecast-sandbox-2025-2026/blob/main/model-metadata/UMass-gbqr_4src_spatial_ar6p.yml",
+        "UMass-gbqr_3src_spatial_ar6xm1_nssp": "https://github.com/reichlab/forecast-sandbox-2025-2026/blob/main/model-metadata/UMass-gbqr_3src_spatial_ar6xm1_nssp.yml",
         "UMass-gbqr_4src_ar6p": "https://github.com/reichlab/forecast-sandbox-2025-2026/blob/main/model-metadata/UMass-gbqr_4src_ar6p.yml",
         "UMass-AR6_fourierP_thetaP": "https://github.com/reichlab/forecast-sandbox-2025-2026/blob/main/model-metadata/UMass-AR6_fourierP_thetaP.yml",
         "UMass-AR6_fP_tP_cal_xm1_slsp_tdf": "https://github.com/reichlab/forecast-sandbox-2025-2026/blob/main/model-metadata/UMass-AR6_fP_tP_cal_xm1_slsp_tdf.yml",
