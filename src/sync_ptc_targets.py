@@ -4,8 +4,10 @@ Copy the fan chart's observed-data ("target") JSON files from reichlab/flusight-
 checkout of this repo's `ptc/data` branch.
 
 This dashboard only rebuilds forecast data (see issue #4): the sandbox hub has no time-series.csv, so the target JSON
-files that predtimechart shows as observed data are copied from the FluSight dashboard instead. During a season, run
-this weekly after the FluSight dashboard updates, then commit and push the `ptc/data` checkout.
+files that predtimechart shows as observed data are copied from the FluSight dashboard instead.
+
+The `Sync fan chart target data` workflow (.github/workflows/sync-ptc-targets.yaml) runs this every Saturday and
+pushes any new files to `ptc/data`. To run it by hand instead:
 
     git worktree add ../ptc-data ptc/data        # once
     python3 src/sync_ptc_targets.py ../ptc-data  # copies new files for as-of dates >= 2026-10-10
@@ -16,6 +18,7 @@ Standard library only.
 """
 import argparse
 import json
+import os
 import re
 import sys
 import urllib.request
@@ -28,7 +31,13 @@ NAME_RE = re.compile(r"^(?P<target>[a-z-]+)_(?P<loc>[0-9A-Z]+)_(?P<as_of>\d{4}-\
 
 
 def get(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json"})
+    headers = {"Accept": "application/vnd.github+json"}
+    # Unauthenticated API calls share a 60/hour limit per IP, which GitHub-hosted runners can exhaust; use a token when
+    # one is available (the workflow sets GITHUB_TOKEN). Only sent to the GitHub API, never to raw file downloads.
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if token and url.startswith("https://api.github.com/"):
+        headers["Authorization"] = f"Bearer {token}"
+    req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=120) as resp:
         return resp.read()
 
